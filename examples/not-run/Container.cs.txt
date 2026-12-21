@@ -1,0 +1,12 @@
+// The Injection example composed with Microsoft.Extensions.DependencyInjection
+// (written for this book, not compiled: the package could not be restored).
+using Microsoft.Extensions.DependencyInjection;
+
+var services = new ServiceCollection();
+services.AddSingleton<IUart, ScriptedUart>(_ => new ScriptedUart("PxP"));
+services.AddSingleton(TimeProvider.System);
+services.AddSingleton<ILog, ConsoleLog>();
+services.AddTransient<PingResponder>();           // a new PingResponder on every request
+
+using ServiceProvider provider = services.BuildServiceProvider();
+provider.GetRequiredService<PingResponder>().Poll();

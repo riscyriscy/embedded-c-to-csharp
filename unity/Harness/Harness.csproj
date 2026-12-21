@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Stands in for the Unity Editor: the same C# 9 sources, driven from a console program. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Fidus.Protocol.Portable/Fidus.Protocol.Portable.csproj" />
+  </ItemGroup>
+</Project>

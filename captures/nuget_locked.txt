@@ -1,0 +1,2 @@
+$ dotnet restore --locked-mode   (the package in the feed was rebuilt, same version number)
+~/embedded-c-to-csharp/examples/Consumer/Consumer.csproj : error NU1403: Package content hash validation failed for Fidus.Protocol.1.0.0. The package is different than the last restore.

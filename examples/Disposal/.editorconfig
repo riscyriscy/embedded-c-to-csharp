@@ -1,0 +1,3 @@
+[*.cs]
+# CA2000 is off at the default analysis level. Turn it on for this example.
+dotnet_diagnostic.CA2000.severity = warning

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Checks that the MonoBehaviour scripts are valid C# 9 against a hand-written stub of the few UnityEngine
+       types they use. This does not check the Unity API itself: only the Unity Editor can do that. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>CS0649;CA1710;CA1001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Assets/Scripts/*.cs" />
+    <Compile Include="../Fidus.Protocol.Portable/*.cs" Exclude="../Fidus.Protocol.Portable/obj/**;../Fidus.Protocol.Portable/bin/**" />
+  </ItemGroup>
+</Project>

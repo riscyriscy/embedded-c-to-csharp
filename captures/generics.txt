@@ -1,0 +1,15 @@
+-- generic method with a constraint
+Clamp(15, 0, 10) = 10, Clamp(-2.5, -1.0, 1.0) = -1, Clamp("m", "a", "f") = f
+-- generic math
+Sum<int> = 600, Sum<double> = 0.75, Sum<byte> = 44
+-- generic class
+Ring<int> after pushing 1..6 holds [3, 4, 5, 6], dropped 2
+Ring<int> and Ring<byte> are different types: True
+-- the cost of a type argument
+1000 ints: List<int> allocated 0 bytes, List<object> allocated 24000 bytes
+-- delegates, lambdas and events
+log: scale(4) = 40
+captured variable: shift(1) = 101 because offset changed to 100 after the lambda was made
+for loop captures: 3, 3, 3; foreach captures: 0, 1, 2
+log: alarm at 36.2 C
+log: alarm at 38.0 C

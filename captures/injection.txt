@@ -1,0 +1,4 @@
+simulated: wrote "PONGPONG", log has 2 lines
+  08:30:00 replied to PING
+  08:30:00 replied to PING
+live log: replied to PING

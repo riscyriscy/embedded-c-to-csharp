@@ -1,0 +1,9 @@
+HexExtensions.cs:10 CS1022 Type or namespace definition, or end-of-file expected
+HexExtensions.cs:7 CS1513 } expected
+--- the same build with HexExtensions.cs removed
+Cobs.cs:1 CS8773 Feature 'file-scoped namespace' is not available in C# 9.0.
+Crc16.cs:1 CS8773 Feature 'file-scoped namespace' is not available in C# 9.0.
+Frame.cs:25 CS8773 Feature 'record structs' is not available in C# 9.0.
+Frame.cs:3 CS8773 Feature 'file-scoped namespace' is not available in C# 9.0.
+Telemetry.cs:26 CS8773 Feature 'record structs' is not available in C# 9.0.
+Telemetry.cs:4 CS8773 Feature 'file-scoped namespace' is not available in C# 9.0.

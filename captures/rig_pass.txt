@@ -1,0 +1,22 @@
+{
+  "verdict": "pass",
+  "startedUtc": "2026-12-21T05:45:38.9419643\u002B00:00",
+  "requestedSeconds": 3,
+  "samples": 26,
+  "tempMinC": 26,
+  "tempMaxC": 35,
+  "tempMeanC": 31.59,
+  "supplyMinV": 3.3,
+  "supplyMaxV": 3.3,
+  "goodFrames": 26,
+  "badCrcFrames": 4,
+  "malformedFrames": 0,
+  "failures": [],
+  "tools": {
+    "cmake": "cmake version 3.28.3",
+    "dotnet": "10.0.116",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  }
+}
+PASS: 26 samples, 0 failures
+exit code 0

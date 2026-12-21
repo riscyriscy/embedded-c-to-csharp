@@ -1,0 +1,101 @@
+# Transcripts for the command parser. Used by the C test (native/test_cmdparser.c) and the C# tests.
+# case <name>      starts a case.   temp <n> / millis <n> set what the fake board reports.
+# send <text>      bytes the host writes (\r and \n escapes allowed).   expect <text>   everything the board must have written.
+case ping
+send PING\r\n
+expect PONG\r\n
+
+case unknown_command
+send HELLO\n
+expect ERR UNKNOWN\r\n
+
+case rate_set_and_get
+send RATE 250\nGET RATE\n
+expect OK\r\nRATE 250\r\n
+
+case rate_default
+send GET RATE\n
+expect RATE 10\r\n
+
+case rate_zero_is_out_of_range
+send RATE 0\n
+expect ERR RANGE\r\n
+
+case rate_1001_is_out_of_range
+send RATE 1001\n
+expect ERR RANGE\r\n
+
+case rate_1_is_accepted
+send RATE 1\nGET RATE\n
+expect OK\r\nRATE 1\r\n
+
+case rate_99999_is_out_of_range_not_a_bad_argument
+send RATE 99999\n
+expect ERR RANGE\r\n
+
+case rate_1000_is_accepted
+send RATE 1000\n
+expect OK\r\n
+
+case rate_not_a_number
+send RATE 12x\nRATE \nRATE -5\n
+expect ERR ARG\r\nERR ARG\r\nERR ARG\r\n
+
+case rate_huge_does_not_wrap
+send RATE 4294967297\n
+expect ERR ARG\r\n
+
+case rate_failure_keeps_old_value
+send RATE 50\nRATE 5000\nGET RATE\n
+expect OK\r\nERR RANGE\r\nRATE 50\r\n
+
+case temp_positive
+temp 2531
+send GET TEMP\n
+expect TEMP 25.31\r\n
+
+case temp_below_one_degree_negative
+temp -5
+send GET TEMP\n
+expect TEMP -0.05\r\n
+
+case temp_negative
+temp -1250
+send GET TEMP\n
+expect TEMP -12.50\r\n
+
+case temp_zero
+temp 0
+send GET TEMP\n
+expect TEMP 0.00\r\n
+
+case temp_int16_min
+temp -32768
+send GET TEMP\n
+expect TEMP -327.68\r\n
+
+case uptime
+millis 1500
+send UPTIME\n
+expect UPTIME 1500\r\n
+
+case uptime_large
+millis 4294967295
+send UPTIME\n
+expect UPTIME 4294967295\r\n
+
+case blank_lines_are_ignored
+send \n\r\n\nPING\n
+expect PONG\r\n
+
+case line_too_long_then_recovers
+send AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\nPING\n
+expect ERR LONG\r\nPONG\r\n
+
+case line_of_exactly_31_chars_is_accepted
+send RATE 5                         \n
+expect ERR ARG\r\n
+
+case line_of_32_chars_is_too_long
+send RATE 5                          \n
+expect ERR LONG\r\n

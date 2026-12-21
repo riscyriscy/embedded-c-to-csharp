@@ -1,0 +1,3 @@
+AOT executable: 1503400 bytes
+JIT: LanguageTour.dll 7680 bytes, plus the installed runtime
+start to exit, mean of 30 runs: JIT 59 ms, Native AOT 3 ms

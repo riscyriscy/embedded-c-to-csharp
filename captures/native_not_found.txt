@@ -1,0 +1,12 @@
+runtime 10.0.16, ubuntu.24.04-x64 , server GC False, latency mode Batch
+Crc16.Compute (managed, table)       84.3 ns/call
+Unhandled exception. System.DllNotFoundException: Unable to load shared library 'crc16' or one of its dependencies. In order to help diagnose loading problems, consider u
+/usr/lib/dotnet/shared/Microsoft.NETCore.App/10.0.16/crc16.so: cannot open shared object file: No such file or directory
+~/embedded-c-to-csharp/examples/Measure/bin/Release/net10.0/crc16.so: cannot open shared object file: No such file or directory
+/usr/lib/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcrc16.so: cannot open shared object file: No such file or directory
+~/embedded-c-to-csharp/examples/Measure/bin/Release/net10.0/libcrc16.so: cannot open shared object file: No such file or directory
+/usr/lib/dotnet/shared/Microsoft.NETCore.App/10.0.16/crc16: cannot open shared object file: No such file or directory
+~/embedded-c-to-csharp/examples/Measure/bin/Release/net10.0/crc16: cannot open shared object file: No such file or directory
+/usr/lib/dotnet/shared/Microsoft.NETCore.App/10.0.16/libcrc16: cannot open shared object file: No such file or directory
+~/embedded-c-to-csharp/examples/Measure/bin/Release/net10.0/libcrc16: cannot open shared object file: No such file or directory
+

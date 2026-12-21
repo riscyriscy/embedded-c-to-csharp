@@ -1,0 +1,14 @@
+$ nm -D --defined-only build/native/libring.so | grep -E " T "
+ring_create
+ring_destroy
+ring_pop
+ring_push
+ring_size
+$ nm -D --defined-only build/native/libcmdparser.so | grep -E " T "
+cmd_parser_create
+cmd_parser_destroy
+cmd_parser_poll
+cmd_parser_rate_hz
+$ nm ring.o | grep push      (the class member and the facade function)
+t _ZN12_GLOBAL__N_14Ring4pushEh
+T ring_push

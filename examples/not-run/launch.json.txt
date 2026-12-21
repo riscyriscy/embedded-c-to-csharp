@@ -1,0 +1,18 @@
+// .vscode/launch.json for Visual Studio Code with the C# extension
+// (written for this book, not run: no editor was available).
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "FrameTool as a TCP device",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/FrameTool/bin/Debug/net10.0/FrameTool.dll",
+      "args": ["--serve", "5555"],
+      "cwd": "${workspaceFolder}",
+      "env": { "FIDUS_NATIVE_DIR": "${workspaceFolder}/build/native" },
+      "console": "integratedTerminal"
+    }
+  ]
+}

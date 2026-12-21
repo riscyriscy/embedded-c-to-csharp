@@ -1,0 +1,7 @@
+<Project>
+  <!-- Pull in the repository-wide settings first, then relax the two rules that fight test naming. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);CA1707;CA1822</NoWarn>   <!-- underscores in test names; test methods that need no instance -->
+  </PropertyGroup>
+</Project>

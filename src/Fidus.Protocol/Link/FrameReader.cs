@@ -1,0 +1,73 @@
+using System.Threading.Channels;
+
+namespace Fidus.Protocol.Link;
+
+/// <summary>Byte stream in, validated frames out: the "driver task" of the host tool.</summary>
+public static class FrameReader
+{
+    public static async Task PumpAsync(Stream wire, ChannelWriter<Frame> output, LinkStats stats,
+                                       CancellationToken ct)
+    {
+        var rx = new byte[4096];
+        var pending = new byte[Cobs.MaxEncodedLength(Frame.MaxRawSize)];
+        var decoded = new byte[Frame.MaxRawSize];
+        int pendingLen = 0;
+
+        try
+        {
+            while (true)
+            {
+                int n = await wire.ReadAsync(rx, ct);
+                if (n == 0)
+                {
+                    break;                                           // other end closed
+                }
+
+                // Index loop, not foreach over rx.AsSpan(): a Span cannot live across the await below
+                for (int i = 0; i < n; i++)
+                {
+                    byte b = rx[i];
+                    if (b != 0x00)
+                    {
+                        if (pendingLen < pending.Length) { pending[pendingLen++] = b; }
+                        else { pendingLen = 0; stats.CountMalformed(); }   // overrun: resync
+                        continue;
+                    }
+
+                    if (pendingLen > 0)
+                    {
+                        await HandleFrameAsync(pending.AsSpan(0, pendingLen).ToArray(), decoded, output, stats, ct);
+                    }
+                    pendingLen = 0;
+                }
+            }
+        }
+        finally
+        {
+            output.TryComplete();                                    // lets the consumer's loop end
+        }
+    }
+
+    private static async ValueTask HandleFrameAsync(byte[] encoded, byte[] decoded,
+        ChannelWriter<Frame> output, LinkStats stats, CancellationToken ct)
+    {
+        if (!Cobs.TryDecode(encoded, decoded, out int len))
+        {
+            stats.CountMalformed();
+            return;
+        }
+        switch (Frame.TryParse(decoded.AsSpan(0, len), out Frame frame))
+        {
+            case FrameError.None:
+                stats.CountGood();
+                await output.WriteAsync(frame, ct);
+                break;
+            case FrameError.BadCrc:
+                stats.CountBadCrc();
+                break;
+            default:
+                stats.CountMalformed();
+                break;
+        }
+    }
+}

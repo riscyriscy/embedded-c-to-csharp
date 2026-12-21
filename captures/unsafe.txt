@@ -1,0 +1,9 @@
+Unsafe.SizeOf<Sample>() = 7
+pointer cast : seq 42, temp 2499, supply 3000, flags 1
+pointer step : byte at +2 is 0xC3, distance 2
+BinaryPrimitives: seq 42, temp 2499, supply 3000, flags 1
+MemoryMarshal    : seq 42, equal to the BinaryPrimitives result: True
+MemoryMarshal    : a 4-byte span is refused; a pointer cast would have read past it
+fixed buffer     : sizeof(Tag) = 8, name = ABCD
+stackalloc       : local[15] = 225
+function pointer : op(12) = 144

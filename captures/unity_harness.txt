@@ -1,0 +1,6 @@
+sample 1: 0.1 s, 26.00 C, 3.300 V
+sample 6: 0.6 s, 30.65 C, 3.300 V
+sample 11: 1.2 s, 34.32 C, 3.300 V
+sample 16: 1.8 s, 34.74 C, 3.300 V
+sample 21: 2.4 s, 31.75 C, 3.300 V
+185 frames, 25 samples, good=25 bad=4

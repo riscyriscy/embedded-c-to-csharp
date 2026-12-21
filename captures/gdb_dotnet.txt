@@ -1,0 +1,10 @@
+Function "crc16_ccitt" not defined.
+Breakpoint 1 (crc16_ccitt) pending.
+
+Thread 1 "dotnet" hit Breakpoint 1, 0x00007ffff465b101 in crc16_ccitt () from ~/embedded-c-to-csharp/build/native/libcrc16.so
+#0  0x00007ffff465b101 in crc16_ccitt () from ~/embedded-c-to-csharp/build/native/libcrc16.so
+#1  0x00007fff78f6bb02 in ?? ()
+#2  0x00007ff9f20345b8 in ?? ()
+crc16_ccitt + 8 in section .text of ~/embedded-c-to-csharp/build/native/libcrc16.so
+rdi            0x7ff9f20345b8      140711483884984
+rsi            0x14                20

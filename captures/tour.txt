@@ -1,0 +1,8 @@
+struct a.X=1, class c.X=99
+wrapped: 0
+checked arithmetic caught underflow
+telemetry, 4 bytes
+Gain rejected 3
+total=10000
+ttyUSB0 <- hello
+ttyUSB0 closed

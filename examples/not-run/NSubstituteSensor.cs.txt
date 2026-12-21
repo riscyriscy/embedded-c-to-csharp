@@ -1,0 +1,39 @@
+using NSubstitute;
+using Xunit;
+
+namespace Fidus.Protocol.Tests;
+
+// The seam: one small interface per dependency. A library can generate a fake for it in one line.
+public interface ISensor
+{
+    short ReadCentidegrees();
+}
+
+public class SensorTests
+{
+    [Fact]
+    public void Returns_scripted_values_and_records_the_calls()
+    {
+        var sensor = Substitute.For<ISensor>();
+        sensor.ReadCentidegrees().Returns((short)2531, (short)2600, (short)-5);   // one value for each call
+
+        Assert.Equal(2531, sensor.ReadCentidegrees());
+        Assert.Equal(2600, sensor.ReadCentidegrees());
+        Assert.Equal(-5, sensor.ReadCentidegrees());
+
+        sensor.Received(3).ReadCentidegrees();                                     // verify the interaction
+    }
+
+    [Fact]
+    public void Can_make_a_call_throw()
+    {
+        var sensor = Substitute.For<ISensor>();
+        sensor.ReadCentidegrees().Returns(_ => throw new InvalidOperationException("ADC offline"));
+        Assert.Throws<InvalidOperationException>(() => sensor.ReadCentidegrees());
+    }
+
+    // An interface with an out parameter needs the Arg.Any form and a callback to fill the argument:
+    //   board.TryReadByte(out Arg.Any<byte>()).Returns(call => { call[0] = next(); return true; });
+    // An interface with a ReadOnlySpan<byte> parameter, such as IBoard.Write, is a poor fit for any
+    // proxy-based library: a ref struct cannot be captured in the library's call record. Write a fake.
+}

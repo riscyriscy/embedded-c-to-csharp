@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A deliberately small stand-in for xUnit: [Fact], Assert.*, and a reflection runner.
+       The names match xUnit's, so a test file ports by changing one using directive. -->
+</Project>

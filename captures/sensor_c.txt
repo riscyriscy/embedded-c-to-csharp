@@ -1,0 +1,4 @@
+$ test_sensor_link   (the test defines hal_adc_read itself)
+average of 100,200,300,400 = 250 (4 calls to the fake)
+$ test_sensor_wrap   (linked with -Wl,--wrap=hal_adc_read)
+average with a failing third reading = -1 after 3 calls

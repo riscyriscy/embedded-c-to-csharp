@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Fidus.FirmwareTools/Fidus.FirmwareTools.csproj" />
+    <ProjectReference Include="../Fidus.Protocol/Fidus.Protocol.csproj" />
+  </ItemGroup>
+</Project>

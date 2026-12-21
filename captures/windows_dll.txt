@@ -1,0 +1,10 @@
+x86_64-w64-mingw32-gcc (GCC) 13-win32
+cmdparser.dll: PE32+ executable (DLL) (console) x86-64, for MS Windows, 20 sections
+crc16.dll:     PE32+ executable (DLL) (console) x86-64, for MS Windows, 20 sections
+exports of crc16.dll:
+  	[   0] crc16_ccitt
+exports of cmdparser.dll:
+  	[   0] cmd_parser_create
+  	[   1] cmd_parser_destroy
+  	[   2] cmd_parser_poll
+  	[   3] cmd_parser_rate_hz

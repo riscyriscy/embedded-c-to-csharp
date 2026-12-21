@@ -1,0 +1,9 @@
+$ dotnet build examples/MsbuildDrivesCmake -v:n   (first build)
+cmake: building crc16
+[2/2] Linking C shared library libcrc16.so
+Build succeeded.
+$ dotnet build examples/MsbuildDrivesCmake -v:n   (second build, no change)
+Skipping target "BuildNative" because all output files are up-to-date with respect to the input files.
+Build succeeded.
+$ dotnet examples/MsbuildDrivesCmake/bin/Debug/net10.0/MsbuildDrivesCmake.dll
+native crc16 of "123456789" = 29B1

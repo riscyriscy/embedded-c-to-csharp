@@ -1,0 +1,37 @@
+-- lists
+rates: 5, 10, 50, 100, 500, 1000 (count 6, capacity 10)
+index of 100: 3, first above 100: 500
+-- dictionaries
+ERROR 2
+INFO  3
+WARN  1
+lines that did not parse: 1
+subsystems: link, sensor
+-- queue, stack, priority queue
+queue dequeues 1, then peeks 2, count 3
+stack pops RATE 100, count 1
+most urgent: over temperature, then sensor timeout
+-- LINQ
+min 15.04, max 35.00, mean 26.46
+hot samples: 4 on the first run of the query, 5 after one more sample was added
+by whole degree (first four groups):
+  15 C: 2 sample(s)
+  17 C: 1 sample(s)
+  20 C: 1 sample(s)
+  24 C: 1 sample(s)
+any under 3.2 V: True, all above 3.0 V: True
+chunks of 5: 5 | 5 | 3
+largest rise between samples 18.46 C, largest fall -3.93 C
+-- text
+hex: 0410050903E8030108, spaced: 04 10 05 09 03 E8 03 01 08
+back from hex: 3 bytes, first 165
+[25.00] [1,234,567] [    42] [42    ] [0007] [0x00FF] [50 %]
+StringBuilder: 0,1,2,3
+"café": 4 chars, 5 bytes in UTF-8, ASCII-only: False
+  field 1: number 26
+  field 2: number 3.3
+  field 3: text OverTemp
+"3,5" in de-DE: 3.5. In the invariant culture: ok=False, value 0
+-- enums
+OverTemp, SensorFault = 5; has OverTemp: True; parsed back: OverTemp, UnderVoltage
+is 8 a defined status: False

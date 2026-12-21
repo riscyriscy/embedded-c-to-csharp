@@ -1,0 +1,33 @@
+using Fidus.Protocol;
+using Xunit;                         // the only line that differs from tests/Fidus.Protocol.Tests/CrcTests.cs
+
+namespace Fidus.Protocol.Tests;
+
+public class CrcTests
+{
+    [Fact]
+    public void Check_string_gives_the_published_check_value()
+    {
+        Assert.Equal(Crc16.CheckValue, Crc16.Compute("123456789"u8));
+    }
+
+    // In xUnit the vector file becomes a data-driven test: one reported case per line of the file
+    public static TheoryData<string, string, ushort> Vectors()
+    {
+        var data = new TheoryData<string, string, ushort>();
+        foreach (string line in File.ReadLines("vectors/crc16.txt").Where(l => l.Length > 0 && l[0] != '#'))
+        {
+            string[] f = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            data.Add(f[0], f[1], Convert.ToUInt16(f[2], 16));
+        }
+        return data;
+    }
+
+    [Theory]
+    [MemberData(nameof(Vectors))]
+    public void Matches_the_shared_vector(string name, string hex, ushort expected)
+    {
+        byte[] bytes = hex == "-" ? [] : Convert.FromHexString(hex);
+        Assert.Equal(expected, Crc16.Compute(bytes));
+    }
+}

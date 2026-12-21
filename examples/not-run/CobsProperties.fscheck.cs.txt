@@ -1,0 +1,29 @@
+using FsCheck;
+using FsCheck.Xunit;
+using Fidus.Protocol;
+
+namespace Fidus.Protocol.Tests;
+
+public class CobsProperties
+{
+    // FsCheck generates the arrays, runs the property 100 times by default, and on a failure
+    // "shrinks" the input to a small counterexample and prints the seed to replay it.
+    [Property]
+    public bool Decode_of_encode_is_the_identity(byte[] raw)
+    {
+        raw ??= [];
+        var enc = new byte[Cobs.MaxEncodedLength(raw.Length)];
+        int n = Cobs.Encode(raw, enc);
+        var dec = new byte[raw.Length];
+        return Cobs.TryDecode(enc.AsSpan(0, n), dec, out int m) && dec.AsSpan(0, m).SequenceEqual(raw);
+    }
+
+    [Property]
+    public bool Encoded_output_contains_no_zero(byte[] raw)
+    {
+        raw ??= [];
+        var enc = new byte[Cobs.MaxEncodedLength(raw.Length)];
+        int n = Cobs.Encode(raw, enc);
+        return !enc.AsSpan(0, n).Contains((byte)0);
+    }
+}

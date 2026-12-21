@@ -1,0 +1,14 @@
+Breakpoint 1 at 0x1555: file native/crc16.c, line 5.
+
+Breakpoint 1, crc16_ccitt (data=0x7fffffff5070 "123456789", len=9) at native/crc16.c:5
+5	    uint16_t crc = 0xFFFFu;
+#0  crc16_ccitt (data=0x7fffffff5070 "123456789", len=9) at native/crc16.c:5
+#1  0x000055555555545a in main (argc=2, argv=0x7fffffff5fa8) at native/test_vectors_c.c:31
+data = 0x7fffffff5070 "123456789"
+len = 9
+$1 = {0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39}
+0x000055555555545a in main (argc=2, argv=0x7fffffff5fa8) at native/test_vectors_c.c:31
+31	        unsigned got = crc16_ccitt(buf, n);
+Value returned is $2 = 10673
+32	        cases++;
+$3 = 0x29b1

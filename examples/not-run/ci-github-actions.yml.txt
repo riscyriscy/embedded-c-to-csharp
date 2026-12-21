@@ -1,0 +1,41 @@
+# .github/workflows/ci.yml  (written for this book, not run on a CI service)
+name: ci
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * *"
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json   # SDK version comes from the repository
+      - name: Install the C tools
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build gcc socat
+      - name: Configure and build the C and C# code
+        run: |
+          cmake -S . -B build -G Ninja
+          cmake --build build
+      - name: Run the tests (CTest runs the C tests and the C# tests)
+        run: ctest --test-dir build --output-on-failure
+
+  sanitizers:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: C tests under AddressSanitizer and UndefinedBehaviorSanitizer
+        run: |
+          gcc -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -Inative \
+              -o cmdparser_asan native/test_cmdparser.c native/cmdparser.c
+          ./cmdparser_asan vectors/cmdparser.txt
+
+  mutation:
+    if: github.event_name == 'schedule'         # slow: run it nightly, not on every push
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: tools/mutate.sh

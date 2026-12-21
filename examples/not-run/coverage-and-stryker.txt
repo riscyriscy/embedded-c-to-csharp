@@ -1,0 +1,13 @@
+# Written for the book, NOT run: the packages could not be restored.
+
+# Line and branch coverage of C# with coverlet (a VSTest data collector)
+dotnet test --collect:"XPlat Code Coverage"
+# produces TestResults/<guid>/coverage.cobertura.xml; turn it into HTML with the ReportGenerator tool:
+dotnet tool install --global dotnet-reportgenerator-globaltool
+reportgenerator -reports:"**/coverage.cobertura.xml" -targetdir:coverage -reporttypes:Html
+
+# Mutation testing with Stryker.NET
+dotnet tool install --global dotnet-stryker
+cd tests/Fidus.Protocol.Tests
+dotnet stryker                      # mutates the projects the test project references, reruns the tests for each mutant
+# stryker-config.json can restrict it: "mutate": ["src/Fidus.Protocol/**/*.cs", "!**/Link/**"]

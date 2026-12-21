@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>       <!-- xUnit v3 test projects are executables -->
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Use `dotnet add package xunit.v3` to get the current version; none is pinned here -->
+    <PackageReference Include="xunit.v3" Version="x.y.z" />
+    <ProjectReference Include="../../src/Fidus.Protocol/Fidus.Protocol.csproj" />
+  </ItemGroup>
+</Project>

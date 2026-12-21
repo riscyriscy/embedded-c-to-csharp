@@ -1,0 +1,6 @@
+$ test_cmdparser vectors-with-CRLF/cmdparser.txt
+23 cases, 0 failed
+$ test_vectors_c vectors-with-CRLF/crc16.txt
+8 cases, 0 failed
+$ FIDUS_VECTORS=vectors-with-CRLF dotnet run -c Release --project tests/Fidus.Protocol.Tests
+60 tests, 60 passed, 0 failed in 1319 ms

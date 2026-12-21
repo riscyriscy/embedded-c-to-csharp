@@ -1,0 +1,20 @@
+value   Math.Round  ToEven  AwayFromZero
+  0.5            0       0             1
+  1.5            2       2             2
+  2.5            2       2             3
+ 12.5           12      12            13
+ -2.5           -2      -2            -3
+(int)3.99 = 3, (int)-3.99 = -3
+(int)1e20 = 2147483647, (int)NaN = 0
+(byte)300 unchecked = 44
+200 + 100 as Int32 = 300, cast to byte = 44
+1 << 33 = 2  (count masked to 1)
+-16 >> 2 = -4, -16 >>> 2 = 1073741820
+popcount = 2, trailing zeros = 2, log2 = 12
+rotl(0x80000001, 4) = 0x00000018
+en-US: 25.31   parse "25,31": False 0
+de-DE: 25,31   parse "25,31": True 25.31
+invariant: 25.31
+slept about 20 ms, measured at least 19 ms
+0.1f + 0.2f == 0.3f: True; 0.1 + 0.2 == 0.3: False; 0.1m + 0.2m == 0.3m: True
+int.MaxValue + 1 = -2147483648; sizeof(long) = 8, IntPtr.Size = 8

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <NativeSrc>$(MSBuildThisFileDirectory)../../native/</NativeSrc>
+    <NativeBuild>$(MSBuildThisFileDirectory)obj/native/</NativeBuild>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Fidus.Protocol/Fidus.Protocol.csproj" />
+  </ItemGroup>
+
+  <!-- Pattern 2: MSBuild is the outer build and calls CMake as one step.
+       Inputs and Outputs make the step incremental: it is skipped when no C file is newer than the library. -->
+  <Target Name="BuildNative" BeforeTargets="BeforeBuild"
+          Inputs="$(NativeSrc)crc16.c;$(NativeSrc)crc16.h;$(NativeSrc)CMakeLists.txt"
+          Outputs="$(NativeBuild)libcrc16.so">
+    <Message Importance="high" Text="cmake: building crc16" />
+    <Exec Command="cmake -S &quot;$(NativeSrc)crc16-only&quot; -B &quot;$(NativeBuild)&quot; -G Ninja -DCMAKE_BUILD_TYPE=Release &amp;&amp; cmake --build &quot;$(NativeBuild)&quot;" />
+  </Target>
+
+  <!-- Put the library beside the program, like add_custom_command(... COMMAND cmake -E copy) -->
+  <Target Name="CopyNative" AfterTargets="Build" DependsOnTargets="BuildNative">
+    <Copy SourceFiles="$(NativeBuild)libcrc16.so" DestinationFolder="$(OutDir)" />
+  </Target>
+</Project>

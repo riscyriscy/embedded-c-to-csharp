@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Unity compiles C# 9 against .NET Standard 2.1. On a machine with the netstandard2.1 reference
+       pack (restored from NuGet) the target list is "netstandard2.1;net10.0". Here only net10.0 is
+       built, with the language version pinned to 9 so the compiler rejects anything Unity would. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsAotCompatible>false</IsAotCompatible>
+  </PropertyGroup>
+</Project>

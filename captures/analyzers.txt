@@ -1,0 +1,5 @@
+LanguageTour.cs(44,7): error CA1852: Type 'PointC' can be sealed because it has no subtypes in its containing assembly and is not externally visible
+LanguageTour.cs(2,1): error CA1707: Remove the underscores from assembly name ch03_tour
+Program.cs(11,42): error CA1305: The behavior of 'int.Parse(string)' could vary based on the current user's locale settings. Replace this call with a call to 'int.Parse(string, IFormatProvider)'.
+FirmwareTests.cs(45,17): error CA1310: The behavior of 'string.StartsWith(string)' could vary based on the current user's locale settings.
+NativeResolver.cs(14,6): error CA2255: The 'ModuleInitializer' attribute is only intended to be used in application code or advanced source generator scenarios

@@ -1,0 +1,3 @@
+examples/Disposal/Program.cs(70,22): error CA2000: Call System.IDisposable.Dispose on object 
+created by 'new FileStream(path, FileMode.Open, FileAccess.Read)' before all references to it 
+are out of scope

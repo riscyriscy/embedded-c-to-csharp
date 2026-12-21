@@ -1,0 +1,4 @@
+# Checked by hand against the frame layout in Chapter 6. Change this file only on purpose:
+# a diff here means the wire format changed.
+# sample: uptime 1000 ms, 25.87 C, 3.300 V, OverTemp; sequence 5
+0410050903E80301081B0AE40C01704500

@@ -1,0 +1,38 @@
+; Assembly listing for method Fidus.Protocol.Crc16:Compute(System.ReadOnlySpan`1[byte]):ushort (FullOpts)
+G_M000_IG03:                ;; offset=0x0023
+       movzx    r12, byte  ptr [r15+r13]
+       test     byte  ptr [(reloc)], 1
+       je       SHORT G_M000_IG07
+G_M000_IG04:                ;; offset=0x0031
+       mov      rax, 0x7F...
+       mov      rax, gword ptr [rax]
+       mov      ecx, ebx
+       sar      ecx, 8
+       xor      ecx, r12d
+       cmp      ecx, dword ptr [rax+0x08]
+       jae      SHORT G_M000_IG08
+       movzx    rax, word  ptr [rax+2*rcx+0x10]
+       shl      ebx, 8
+       xor      eax, ebx
+       movzx    rbx, ax
+       inc      r13d
+       cmp      r13d, r14d
+       jl       SHORT G_M000_IG03
+G_M000_IG05:                ;; offset=0x0060
+       mov      eax, ebx
+G_M000_IG06:                ;; offset=0x0062
+       add      rsp, 8
+       pop      rbx
+       pop      r12
+       pop      r13
+       pop      r14
+       pop      r15
+       pop      rbp
+       ret      
+G_M000_IG07:                ;; offset=0x0071
+       mov      rdi, 0x7F...
+       call     CORINFO_HELP_GET_GCSTATIC_BASE
+       jmp      SHORT G_M000_IG04
+G_M000_IG08:                ;; offset=0x0082
+       call     CORINFO_HELP_RNGCHKFAIL
+       int3     

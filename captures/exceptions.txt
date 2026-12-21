@@ -1,0 +1,18 @@
+-- expected failure: the Try pattern
+"100" -> ok True, value 100
+"9x" -> ok False, value 0
+"" -> ok False, value 0
+-- unexpected failure: an exception carries the details
+caught ArgumentOutOfRangeException: parameter hz, value 0
+-- order of filter and finally
+filter sees 'framing error'
+finally in Middle
+finally in Outer
+catch block runs last
+-- rethrow
+throw;    keeps the origin in the trace: True
+throw ex; keeps the origin in the trace: False
+-- cost of a failed parse
+TryParse 20 ns, Parse with catch 3069 ns, ratio 157x (sink 3060000)
+-- exception in a task
+surfaced at await: device went silent, task state Faulted

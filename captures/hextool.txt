@@ -1,0 +1,6 @@
+segments: 2
+  0x08000000 to 0x08000040     64 bytes
+  0x08000100 to 0x08000120     32 bytes
+start address: 0x08000041
+data bytes 96, image size with gaps 288
+CRC-16 of the flattened image (gaps 0xFF): FCBE

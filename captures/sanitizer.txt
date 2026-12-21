@@ -1,0 +1,11 @@
+$ ./legacy_plain      (built with no sanitizer)
+returned 1, wrote 263 bytes
+$ ./legacy_asan       (built with -fsanitize=address,undefined)
+==11631==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x... at pc 0x... bp 0x... sp 0x...
+WRITE of size 1 at 0x... thread T0
+    #0 0x... in cobs_decode_legacy legacy_decode.c:16
+    #1 0x... in main legacy_decode.c:33
+    #2 0x... in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+$ cmdparser and crc16 tests built with -fsanitize=address,undefined
+23 cases, 0 failed
+8 cases, 0 failed

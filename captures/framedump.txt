@@ -1,0 +1,6 @@
+payload   E80300001B0AE40C01   (9 bytes: uptime u32, temp i16, supply u16, status u8)
+frame     10050900E80300001B0AE40C017045   (15 bytes: type 10, seq 05, len 0009, payload, crc)
+crc16     4570 over the first 13 bytes, sent little endian
+on wire   0410050903E80301081B0AE40C01704500   (17 bytes, the last is the 00 delimiter)
+decoded   Telemetry seq 5, Telemetry { Uptime = 00:00:01, TemperatureC = 25.87, SupplyV = 3.3, Status = OverTemp }
+overlay   True (struct overlay and field-by-field decode agree)

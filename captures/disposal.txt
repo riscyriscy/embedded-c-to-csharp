@@ -1,0 +1,20 @@
+50 opens without Dispose:   50 descriptors open
+after a collection:         0 descriptors open
+50 opens inside using:      1 descriptor open at a time
+-- order
+body uses first and second
+Dispose second
+Dispose first
+-- owner
+read before Dispose: 7
+Session released its port
+read after Dispose: ObjectDisposedException
+-- native memory
+buffer of 64 bytes in use
+freed 64 bytes in Dispose
+buffer of 32 bytes dropped without Dispose
+freed 32 bytes in finalizer
+-- async
+inside the block
+DisposeAsync flushed 2 items
+after the block

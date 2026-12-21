@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "Fidus.Protocol": {
+        "type": "Direct",
+        "requested": "[1.0.0, )",
+        "resolved": "1.0.0",
+        "contentHash": "AyOCUtQPqMs3ewEA4IT6rBtD1WIZrtwI3fhmGknhw4hu1XC8VAwnFJZdf9Uo0u/SyWMcsjsaVqjuISaeFtvJWA=="
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Program.cs(9,5): error CS4007: Instance of type 'System.Span<byte>' cannot be preserved across 'await' or 'yield' boundary.
+Program.cs(16,9): error CS1996: Cannot await in the body of a lock statement

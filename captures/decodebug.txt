@@ -1,0 +1,5 @@
+FrameReader pending limit: 264 bytes, decode buffer: 262 bytes
+legacy: seed 1, trial 12859: IndexOutOfRangeException on 264 input bytes
+fixed : seed 1, 200000 trials, no exception
+worst case: 264 bytes of 0x02 decode to 263 bytes, destination holds 262: IndexOutOfRangeException
+fixed decoder on the worst case: returned False, wrote 262

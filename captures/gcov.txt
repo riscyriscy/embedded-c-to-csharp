@@ -1,0 +1,10 @@
+File '~/embedded-c-to-csharp/native/cmdparser.c'
+Lines executed:95.96% of 99
+Branches executed:100.00% of 68
+Taken at least once:91.18% of 68
+Calls executed:100.00% of 19
+never executed:
+line 192:  114:        return NULL;
+line 198:  118:        return NULL;
+line 260:  160:uint16_t cmd_parser_rate_hz(const cmd_parser_t *p)
+line 262:  162:    return p->rate_hz;
