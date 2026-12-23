@@ -35,3 +35,5 @@ StringBuilder: 0,1,2,3
 -- enums
 OverTemp, SensorFault = 5; has OverTemp: True; parsed back: OverTemp, UnderVoltage
 is 8 a defined status: False
+is 5 a defined status: False
+only known bits in 5: True, in 8: False

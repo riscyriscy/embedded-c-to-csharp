@@ -125,6 +125,12 @@ var parsedStatus = Enum.Parse<TelemetryStatus>("UnderVoltage, OverTemp");
 Console.WriteLine($"{status} = {(byte)status}; has OverTemp: {status.HasFlag(TelemetryStatus.OverTemp)}; "
                   + $"parsed back: {parsedStatus}");
 Console.WriteLine($"is 8 a defined status: {Enum.IsDefined((TelemetryStatus)8)}");
+// 5 is OverTemp and SensorFault together, a legal value that IsDefined rejects
+Console.WriteLine($"is 5 a defined status: {Enum.IsDefined((TelemetryStatus)5)}");
+const TelemetryStatus known =
+    TelemetryStatus.OverTemp | TelemetryStatus.UnderVoltage | TelemetryStatus.SensorFault;
+Console.WriteLine($"only known bits in 5: {((TelemetryStatus)5 & ~known) == 0}, "
+    + $"in 8: {((TelemetryStatus)8 & ~known) == 0}");
 
 internal sealed partial record LogLine(string Time, string Level, string Subsystem, string Message)
 {

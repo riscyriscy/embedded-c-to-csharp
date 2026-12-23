@@ -4,7 +4,6 @@
 // functions on an opaque pointer, and turns every exception into a return code.
 #include <cstddef>
 #include <cstdint>
-#include <new>
 #include <vector>
 
 #ifdef _WIN32
@@ -50,7 +49,7 @@ RING_API void *ring_create(std::size_t capacity)
 {
     try {
         return new Ring(capacity);
-    } catch (const std::bad_alloc &) {
+    } catch (...) {                     // bad_alloc, or length_error for an impossible size
         return nullptr;                 // never let an exception leave a C-callable function
     }
 }

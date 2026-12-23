@@ -1,0 +1,4 @@
+PortConfig { Path = /dev/ttyUSB0, Baud = 115200, BytesPerSecond = 11520 }
+PortConfig { Path = /dev/ttyUSB0, Baud = 921600, BytesPerSecond = 92160 }
+port == fast: False
+port == fast with the old rate: True

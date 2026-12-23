@@ -13,7 +13,7 @@ tests/Fidus.TestKit/  a small xUnit-style framework (Fact, Assert, runner) and a
 tests/Fidus.Protocol.Tests/   60 tests: vectors, properties, fakes, time, firmware, allocation, firmware tools
 vectors/       text files read by both the C and the C# tests
 examples/      small programs behind individual chapters (tour, familiar syntax, numbers, exceptions, unsafe, disposal,
-               generics and delegates, injection, collections, concurrency, measure, decode bug)
+               generics and delegates, injection, collections, concurrency, measure, decode bug, strings passed to C, records)
 unity/         C# 9 portable library, a console harness that stands in for the Unity Editor, MonoBehaviour scripts (never run in Unity) and a stub check
 examples/not-run/   xUnit v3, NSubstitute, FsCheck, coverlet, Stryker, dependency injection container, VS Code
                     launch.json and GitHub Actions workflow, written but NOT compiled or run

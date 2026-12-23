@@ -35,6 +35,7 @@ run collections dotnet run -c Release --project examples/Collections
 { dotnet run -c Release --project src/TestRig -- --seconds 3 2>&1 | grep -Ev "$FILTER"; echo "exit code ${PIPESTATUS[0]}"; } > "$OUT/rig_pass.txt"
 { dotnet run -c Release --project src/TestRig -- --seconds 3 --max-temp 33 --out "$BUILD_DIR/report.json" 2>&1 | grep -Ev "$FILTER"; echo "exit code ${PIPESTATUS[0]}"; } > "$OUT/rig_fail.txt"
 sed -n '/"failures"/,/\]/p' "$BUILD_DIR/report.json" > "$OUT/rig_fail_failures.txt"
+{ dotnet run -c Release --project src/TestRig -- --max-temp warm 2>&1 | grep -Ev "$FILTER"; echo "exit code ${PIPESTATUS[0]}"; } > "$OUT/rig_badarg.txt"
 
 # Chapters added in the second edition: familiar syntax, exceptions, unsafe, generics, injection, firmware tools, debugging, Windows
 run familiar dotnet run --project examples/Familiar
@@ -42,6 +43,8 @@ run exceptions dotnet run -c Release --project examples/Exceptions
 run unsafe dotnet run -c Release --project examples/UnsafeDemo
 run generics dotnet run -c Release --project examples/Generics
 run injection dotnet run -c Release --project examples/Injection
+run strings dotnet run -c Release --project examples/Strings
+run records dotnet run -c Release --project examples/Records
 run hextool dotnet run -c Release --project src/HexTool -- vectors/sample.hex
 tools/gdb/run.sh
 tools/windows_check.sh
