@@ -1,3 +1,4 @@
+using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 
 namespace Fidus.Protocol.Native;
@@ -81,7 +82,7 @@ public sealed unsafe class CmdParser : IDisposable
         if (_callbackError is { } error)
         {
             _callbackError = null;
-            throw error;
+            ExceptionDispatchInfo.Capture(error).Throw();   // keeps the stack trace
         }
     }
 

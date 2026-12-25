@@ -3,8 +3,11 @@
     <OutputType>Exe</OutputType>       <!-- xUnit v3 test projects are executables -->
   </PropertyGroup>
   <ItemGroup>
-    <!-- Use `dotnet add package xunit.v3` to get the current version; none is pinned here -->
+    <!-- `dotnet add package xunit.v3` picks the version; none is pinned here -->
     <PackageReference Include="xunit.v3" Version="x.y.z" />
+    <!-- `dotnet test` through VSTest needs the next two. `dotnet run` works without them -->
+    <PackageReference Include="xunit.runner.visualstudio" Version="x.y.z" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="x.y.z" />
     <ProjectReference Include="../../src/Fidus.Protocol/Fidus.Protocol.csproj" />
   </ItemGroup>
 </Project>

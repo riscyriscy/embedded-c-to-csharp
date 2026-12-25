@@ -23,7 +23,7 @@ public static class FrameReader
                     break;                                           // other end closed
                 }
 
-                // Index loop, not foreach over rx.AsSpan(): a Span cannot live across the await below
+                // Index loop: a Span over rx could not live across the await below
                 for (int i = 0; i < n; i++)
                 {
                     byte b = rx[i];
@@ -36,7 +36,9 @@ public static class FrameReader
 
                     if (pendingLen > 0)
                     {
-                        await HandleFrameAsync(pending.AsSpan(0, pendingLen).ToArray(), decoded, output, stats, ct);
+                        // A view, not a copy: the await ends before pending is written again
+                        await HandleFrameAsync(pending.AsMemory(0, pendingLen), decoded,
+                                               output, stats, ct);
                     }
                     pendingLen = 0;
                 }
@@ -44,14 +46,14 @@ public static class FrameReader
         }
         finally
         {
-            output.TryComplete();                                    // lets the consumer's loop end
+            output.TryComplete();                              // lets the consumer's loop end
         }
     }
 
-    private static async ValueTask HandleFrameAsync(byte[] encoded, byte[] decoded,
-        ChannelWriter<Frame> output, LinkStats stats, CancellationToken ct)
+    private static async ValueTask HandleFrameAsync(ReadOnlyMemory<byte> encoded,
+        byte[] decoded, ChannelWriter<Frame> output, LinkStats stats, CancellationToken ct)
     {
-        if (!Cobs.TryDecode(encoded, decoded, out int len))
+        if (!Cobs.TryDecode(encoded.Span, decoded, out int len))
         {
             stats.CountMalformed();
             return;
