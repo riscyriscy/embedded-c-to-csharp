@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Bench.Protocol/Bench.Protocol.csproj" />
+    <ProjectReference Include="../Bench.TestKit/Bench.TestKit.csproj" />
+    <ProjectReference Include="../../src/FrameTool/FrameTool.csproj" />
+    <ProjectReference Include="../../src/TestRig/TestRig.csproj" />
+    <ProjectReference Include="../../src/Bench.FirmwareTools/Bench.FirmwareTools.csproj" />
+  </ItemGroup>
+</Project>

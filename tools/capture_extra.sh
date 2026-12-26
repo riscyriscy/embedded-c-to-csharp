@@ -6,12 +6,12 @@ cd "$(dirname "$0")/.."
 OUT=captures
 FILTER='NU1900|agent-proxy|api.nuget.org|If a host|Allowed domains|Use the Read'
 
-# 1. What a missing native library looks like (FIDUS_NATIVE_DIR deliberately unset)
-(unset FIDUS_NATIVE_DIR; dotnet run -c Release --project examples/Measure 2>&1 | grep -Ev "$FILTER" | sed -n '1,2p;/Unhandled/,/^$/p' | cut -c1-170) > "$OUT/native_not_found.txt"
+# 1. What a missing native library looks like (BENCH_NATIVE_DIR deliberately unset)
+(unset BENCH_NATIVE_DIR; dotnet run -c Release --project examples/Measure 2>&1 | grep -Ev "$FILTER" | sed -n '1,2p;/Unhandled/,/^$/p' | cut -c1-170) > "$OUT/native_not_found.txt"
 
 # 2. gcov on the C code, driven by the same ctest run
 COV=$(mktemp -d)
-cmake -S . -B "$COV" -G Ninja -DCMAKE_C_FLAGS="--coverage -O0" -DCMAKE_EXE_LINKER_FLAGS="--coverage" >/dev/null
+cmake -S . -B "$COV" -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_FLAGS="--coverage -O0" -DCMAKE_EXE_LINKER_FLAGS="--coverage" >/dev/null
 cmake --build "$COV" --target test_cmdparser test_vectors_c >/dev/null
 (cd "$COV" && ctest -R '^c\.' >/dev/null)
 (cd "$COV/native/CMakeFiles/test_cmdparser.dir" && gcov -b cmdparser.c.gcno | grep -A4 "^File '.*cmdparser.c'"; echo "never executed:"; grep -n '#####' cmdparser.c.gcov | sed 's/^\([0-9]*\):[ ]*#####:/line \1:/') > "$OUT/gcov.txt"
@@ -57,7 +57,7 @@ cat > "$C9/C9.csproj" <<'XML'
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="REPO/src/Fidus.Protocol/*.cs" />
+    <Compile Include="REPO/src/Bench.Protocol/*.cs" />
   </ItemGroup>
 </Project>
 XML
@@ -65,7 +65,7 @@ sed -i "s#REPO#$REPO_ROOT#" "$C9/C9.csproj"
 summarise() { grep -E "error CS" | grep -v GlobalUsings | sed -E 's#.*/([A-Za-z0-9]+\.cs)\(([0-9]+),[0-9]+\): error (CS[0-9]+): (.*) \[.*#\1:\2 \3 \4#' | sed 's/ Please use language version.*//' | sort -u; }
 (cd "$C9" && dotnet build 2>&1 | summarise) > "$OUT/csharp9_errors.txt"
 echo "--- the same build with HexExtensions.cs removed" >> "$OUT/csharp9_errors.txt"
-sed -i "s#/\*.cs\" />#/*.cs\" Exclude=\"$REPO_ROOT/src/Fidus.Protocol/HexExtensions.cs\" />#" "$C9/C9.csproj"
+sed -i "s#/\*.cs\" />#/*.cs\" Exclude=\"$REPO_ROOT/src/Bench.Protocol/HexExtensions.cs\" />#" "$C9/C9.csproj"
 (cd "$C9" && dotnet build 2>&1 | summarise) >> "$OUT/csharp9_errors.txt"
 rm -rf "$C9"
 sed -i "s#$REPO_ROOT#~/embedded-c-to-csharp#g" "$OUT"/*.txt

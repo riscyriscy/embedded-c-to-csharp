@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 using System.Threading;
-using Fidus.Protocol.Portable;
+using Bench.Protocol.Portable;
 
 namespace Harness
 {

@@ -1,7 +1,7 @@
 using NSubstitute;
 using Xunit;
 
-namespace Fidus.Protocol.Tests;
+namespace Bench.Protocol.Tests;
 
 // The seam: one small interface per dependency. A library can generate a fake for it in one line.
 public interface ISensor

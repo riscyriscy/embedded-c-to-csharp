@@ -1,0 +1,10 @@
+{
+    "name": "Bench.Unity",
+    "rootNamespace": "Bench.Unity",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "autoReferenced": true
+}

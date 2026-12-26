@@ -5,7 +5,7 @@
     <NativeBuild>$(MSBuildThisFileDirectory)obj/native/</NativeBuild>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/Fidus.Protocol/Fidus.Protocol.csproj" />
+    <ProjectReference Include="../../src/Bench.Protocol/Bench.Protocol.csproj" />
   </ItemGroup>
 
   <!-- Pattern 2: MSBuild is the outer build and calls CMake as one step.

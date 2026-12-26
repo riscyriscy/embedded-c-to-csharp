@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Runtime;
-using Fidus.Protocol;
-using Fidus.Protocol.Native;
+using Bench.Protocol;
+using Bench.Protocol.Native;
 
 Console.WriteLine($"runtime {Environment.Version}, {RuntimeInformation()} , server GC {GCSettings.IsServerGC}, latency mode {GCSettings.LatencyMode}");
 

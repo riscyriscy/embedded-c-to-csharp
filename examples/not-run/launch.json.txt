@@ -11,7 +11,7 @@
       "program": "${workspaceFolder}/src/FrameTool/bin/Debug/net10.0/FrameTool.dll",
       "args": ["--serve", "5555"],
       "cwd": "${workspaceFolder}",
-      "env": { "FIDUS_NATIVE_DIR": "${workspaceFolder}/build/native" },
+      "env": { "BENCH_NATIVE_DIR": "${workspaceFolder}/build/native" },
       "console": "integratedTerminal"
     }
   ]

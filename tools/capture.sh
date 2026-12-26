@@ -26,7 +26,7 @@ run concurrency dotnet run --project examples/Concurrency
 run measure dotnet run -c Release --project examples/Measure
 run framedump dotnet run --project examples/FrameDump
 run frametool dotnet run --project src/FrameTool
-run tests dotnet run -c Release --project tests/Fidus.Protocol.Tests
+run tests dotnet run -c Release --project tests/Bench.Protocol.Tests
 sed -i "s#$REPO_ROOT#~/embedded-c-to-csharp#g" "$OUT"/*.txt
 { echo '$ test_sensor_link   (the test defines hal_adc_read itself)'; "$BUILD_DIR/native/test_sensor_link"; echo '$ test_sensor_wrap   (linked with -Wl,--wrap=hal_adc_read)'; "$BUILD_DIR/native/test_sensor_wrap"; } > "$OUT/sensor_c.txt"
 
@@ -46,11 +46,11 @@ run injection dotnet run -c Release --project examples/Injection
 run strings dotnet run -c Release --project examples/Strings
 run records dotnet run -c Release --project examples/Records
 run hextool dotnet run -c Release --project src/HexTool -- vectors/sample.hex
-tools/gdb/run.sh
-tools/windows_check.sh
+bash tools/gdb/run.sh
+bash tools/windows_check.sh
 sed -i "s#$REPO_ROOT#~/embedded-c-to-csharp#g" "$OUT"/*.txt
 (cd "$BUILD_DIR" && size native/libcrc16.so) > "$OUT/size.txt"
-tools/crlf_check.sh
+bash tools/crlf_check.sh
 
 # Disposal: the run, and the build with the CA2000 analyzer warning left visible
 run disposal dotnet run -c Release --project examples/Disposal

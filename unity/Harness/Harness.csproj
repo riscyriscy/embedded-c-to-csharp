@@ -7,6 +7,6 @@
     <ImplicitUsings>disable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../Fidus.Protocol.Portable/Fidus.Protocol.Portable.csproj" />
+    <ProjectReference Include="../Bench.Protocol.Portable/Bench.Protocol.Portable.csproj" />
   </ItemGroup>
 </Project>

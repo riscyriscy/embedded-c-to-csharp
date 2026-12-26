@@ -1,7 +1,7 @@
-using Fidus.Protocol;
-using Xunit;                         // the only line that differs from tests/Fidus.Protocol.Tests/CrcTests.cs
+using Bench.Protocol;
+using Xunit;                         // the only line that differs from tests/Bench.Protocol.Tests/CrcTests.cs
 
-namespace Fidus.Protocol.Tests;
+namespace Bench.Protocol.Tests;
 
 public class CrcTests
 {

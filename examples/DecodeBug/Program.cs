@@ -1,4 +1,4 @@
-using Fidus.Protocol;
+using Bench.Protocol;
 
 // The decoder as first written: it never checks that the output fits in dst.
 static bool LegacyTryDecode(ReadOnlySpan<byte> src, Span<byte> dst, out int written)

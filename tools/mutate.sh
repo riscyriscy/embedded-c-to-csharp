@@ -10,13 +10,13 @@ FILTER='NU1900|agent-proxy|api.nuget.org|If a host|Allowed domains|Use the Read'
 
 # file | original text | replacement | what it models
 MUTANTS=(
- 'src/Fidus.Protocol/Crc16.cs|crc << 1) ^ 0x1021|crc << 1) ^ 0x1020|CRC polynomial off by one bit'
- 'src/Fidus.Protocol/Crc16.cs|ushort crc = 0xFFFF;|ushort crc = 0x0000;|CRC initial value'
- 'src/Fidus.Protocol/Cobs.cs|dataLength > src.Length - read|dataLength >= src.Length - read|boundary: block ends exactly at end of input'
- 'src/Fidus.Protocol/Cobs.cs|written + dataLength + (zeroFollows ? 1 : 0) > dst.Length|written + dataLength + (zeroFollows ? 1 : 0) > dst.Length + 1|destination bounds check off by one'
- 'src/Fidus.Protocol/Frame.cs|raw.Length != HeaderSize + len + CrcSize|raw.Length < HeaderSize + len + CrcSize|length must match exactly'
- 'src/Fidus.Protocol/Telemetry.cs|BinaryPrimitives.ReadInt16LittleEndian(p[4..]) / 100.0|BinaryPrimitives.ReadInt16LittleEndian(p[4..]) / 10.0|temperature scale'
- 'src/Fidus.Protocol/Link/SimulatedDevice.cs|seq % 7 == 6|seq % 7 == 5|which frame is corrupted'
+ 'src/Bench.Protocol/Crc16.cs|crc << 1) ^ 0x1021|crc << 1) ^ 0x1020|CRC polynomial off by one bit'
+ 'src/Bench.Protocol/Crc16.cs|ushort crc = 0xFFFF;|ushort crc = 0x0000;|CRC initial value'
+ 'src/Bench.Protocol/Cobs.cs|dataLength > src.Length - read|dataLength >= src.Length - read|boundary: block ends exactly at end of input'
+ 'src/Bench.Protocol/Cobs.cs|written + dataLength + (zeroFollows ? 1 : 0) > dst.Length|written + dataLength + (zeroFollows ? 1 : 0) > dst.Length + 1|destination bounds check off by one'
+ 'src/Bench.Protocol/Frame.cs|raw.Length != HeaderSize + len + CrcSize|raw.Length < HeaderSize + len + CrcSize|length must match exactly'
+ 'src/Bench.Protocol/Telemetry.cs|BinaryPrimitives.ReadInt16LittleEndian(p[4..]) / 100.0|BinaryPrimitives.ReadInt16LittleEndian(p[4..]) / 10.0|temperature scale'
+ 'src/Bench.Protocol/Link/SimulatedDevice.cs|seq % 7 == 6|seq % 7 == 5|which frame is corrupted'
  'native/cmdparser.c|v > max|v >= max|number parser upper bound'
  'native/cmdparser.c|v < RATE_MIN|v <= RATE_MIN|rate lower bound'
 )
@@ -37,10 +37,10 @@ PY
     (
       cd "$WORK/r"
       export BUILD_DIR="$WORK/b" DOTNET_NOLOGO=1
-      export FIDUS_NATIVE_DIR="$BUILD_DIR/native" FIDUS_VECTORS="$PWD/vectors"
+      export BENCH_NATIVE_DIR="$BUILD_DIR/native" BENCH_VECTORS="$PWD/vectors"
       rm -rf "$BUILD_DIR"
-      cmake -S . -B "$BUILD_DIR" -G Ninja >/dev/null 2>&1 && cmake --build "$BUILD_DIR" --target crc16 cmdparser >/dev/null 2>&1
-      dotnet run -c Release --project tests/Fidus.Protocol.Tests 2>&1 | grep -Ev "$FILTER" > "$WORK/out.txt"
+      cmake -S . -B "$BUILD_DIR" -G Ninja >/dev/null 2>&1 && cmake --build "$BUILD_DIR" --target crc16 cmdparser ring >/dev/null 2>&1
+      dotnet run -c Release --project tests/Bench.Protocol.Tests 2>&1 | grep -Ev "$FILTER" > "$WORK/out.txt"
     )
     failed=$(grep -c '^FAIL' "$WORK/out.txt")
     if grep -q 'error' "$WORK/out.txt" && [ "$failed" -eq 0 ] && ! grep -q 'tests,' "$WORK/out.txt"; then

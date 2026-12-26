@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Fidus.Unity
+namespace Bench.Unity
 {
     /// <summary>Scales a bar between 20 and 40 degrees C from the latest sample. Not run in the Unity Editor.</summary>
     public sealed class TemperatureGauge : MonoBehaviour

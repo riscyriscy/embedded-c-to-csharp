@@ -5,6 +5,6 @@
     <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/Fidus.Protocol/Fidus.Protocol.csproj" />
+    <ProjectReference Include="../../src/Bench.Protocol/Bench.Protocol.csproj" />
   </ItemGroup>
 </Project>

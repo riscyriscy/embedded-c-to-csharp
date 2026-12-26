@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
-using Fidus.Protocol;
+using Bench.Protocol;
 
 // ---- 1. Arrays, lists and collection expressions ----
 Console.WriteLine("-- lists");

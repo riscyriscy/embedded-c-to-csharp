@@ -1,5 +1,5 @@
-using Fidus.FirmwareTools;
-using Fidus.Protocol;
+using Bench.FirmwareTools;
+using Bench.Protocol;
 
 if (args.Length != 1)
 {

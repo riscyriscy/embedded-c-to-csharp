@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Threading.Channels;
-using Fidus.Protocol;
-using Fidus.Protocol.Link;
+using Bench.Protocol;
+using Bench.Protocol.Link;
 
 namespace TestRig;
 

@@ -3,7 +3,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../Fidus.Protocol/Fidus.Protocol.csproj" />
-    <InternalsVisibleTo Include="Fidus.Protocol.Tests" />
+    <ProjectReference Include="../Bench.Protocol/Bench.Protocol.csproj" />
+    <InternalsVisibleTo Include="Bench.Protocol.Tests" />
   </ItemGroup>
 </Project>

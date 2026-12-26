@@ -1,5 +1,5 @@
 using System.IO.Pipes;
-using Fidus.Protocol.Link;
+using Bench.Protocol.Link;
 using FrameTool;
 
 // Stop after a few seconds, or on Ctrl+C (cancellation is cooperative, like a stop flag + event)
@@ -38,7 +38,7 @@ try
                 Task device = new SimulatedDevice(TimeSpan.FromMilliseconds(100)).RunAsync(deviceEnd, cts.Token);
                 Task<int> host = Modes.ReadAsync(hostEnd, Console.Out, cts.Token);
                 await Task.WhenAll(device, host);
-                return host.Result;
+                return await host;
             }
     }
 }

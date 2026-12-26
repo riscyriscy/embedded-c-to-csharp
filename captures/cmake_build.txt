@@ -1,7 +1,7 @@
 [1/2] dotnet publish FrameTool
   Determining projects to restore...
   All projects are up-to-date for restore.
-  Fidus.Protocol -> ~/embedded-c-to-csharp/src/Fidus.Protocol/bin/Release/net10.0/Fidus.Protocol.dll
+  Bench.Protocol -> ~/embedded-c-to-csharp/src/Bench.Protocol/bin/Release/net10.0/Bench.Protocol.dll
   FrameTool -> ~/embedded-c-to-csharp/src/FrameTool/bin/Release/net10.0/FrameTool.dll
   FrameTool -> ~/embedded-c-to-csharp/build/frametool/
 [2/2] Running utility command for frametool

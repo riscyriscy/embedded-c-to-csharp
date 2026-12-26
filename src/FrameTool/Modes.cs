@@ -1,8 +1,8 @@
 using System.Net;
 using System.Net.Sockets;
 using System.Threading.Channels;
-using Fidus.Protocol;
-using Fidus.Protocol.Link;
+using Bench.Protocol;
+using Bench.Protocol.Link;
 
 namespace FrameTool;
 
@@ -11,14 +11,15 @@ internal static class Modes
     /// <summary>Reader, bounded queue and printer wired together. Returns when the stream ends or ct fires.</summary>
     public static async Task<int> ReadAsync(Stream wire, TextWriter output, CancellationToken ct)
     {
-        // Bounded queue between "driver" and "application", like xQueueCreate(32, sizeof(frame))
+        var stats = new LinkStats();
+        // Bounded queue between "driver" and "application", like xQueueCreate(32, sizeof(frame)).
+        // The callback runs for every frame that a full queue throws away.
         var frames = Channel.CreateBounded<Frame>(new BoundedChannelOptions(32)
         {
             SingleReader = true,
             SingleWriter = true,
             FullMode = BoundedChannelFullMode.DropOldest,
-        });
-        var stats = new LinkStats();
+        }, _ => stats.CountDropped());
 
         Task reader = FrameReader.PumpAsync(wire, frames.Writer, stats, ct);
         Task consumer = TelemetryPrinter.RunAsync(frames.Reader, output, ct);
@@ -30,7 +31,8 @@ internal static class Modes
         {
             // timeout or Ctrl+C: fall through and report what arrived
         }
-        await output.WriteLineAsync($"good={stats.Good} bad_crc={stats.BadCrc} malformed={stats.Malformed}");
+        await output.WriteLineAsync($"good={stats.Good} bad_crc={stats.BadCrc} malformed={stats.Malformed} "
+                                    + $"dropped={stats.Dropped}");
         return 0;
     }
 

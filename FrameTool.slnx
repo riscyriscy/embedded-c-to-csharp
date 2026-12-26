@@ -1,7 +1,7 @@
 <Solution>
-  <Project Path="src/Fidus.Protocol/Fidus.Protocol.csproj" />
+  <Project Path="src/Bench.Protocol/Bench.Protocol.csproj" />
   <Project Path="src/FrameTool/FrameTool.csproj" />
   <Project Path="src/TestRig/TestRig.csproj" />
-  <Project Path="src/Fidus.FirmwareTools/Fidus.FirmwareTools.csproj" />
+  <Project Path="src/Bench.FirmwareTools/Bench.FirmwareTools.csproj" />
   <Project Path="src/HexTool/HexTool.csproj" />
 </Solution>

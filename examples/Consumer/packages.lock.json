@@ -2,11 +2,11 @@
   "version": 1,
   "dependencies": {
     "net10.0": {
-      "Fidus.Protocol": {
+      "Bench.Protocol": {
         "type": "Direct",
         "requested": "[1.0.0, )",
         "resolved": "1.0.0",
-        "contentHash": "AyOCUtQPqMs3ewEA4IT6rBtD1WIZrtwI3fhmGknhw4hu1XC8VAwnFJZdf9Uo0u/SyWMcsjsaVqjuISaeFtvJWA=="
+        "contentHash": "cYG+ASyrervBSlu7iDIKg3Gr8jUXE73CKJ6qJSldjP1uj5s9e9nEB9AuGsCil7aD8k/qC2FtfNf71QLNI1ILLA=="
       }
     }
   }

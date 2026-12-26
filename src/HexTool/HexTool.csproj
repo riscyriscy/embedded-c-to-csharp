@@ -3,7 +3,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../Fidus.FirmwareTools/Fidus.FirmwareTools.csproj" />
-    <ProjectReference Include="../Fidus.Protocol/Fidus.Protocol.csproj" />
+    <ProjectReference Include="../Bench.FirmwareTools/Bench.FirmwareTools.csproj" />
+    <ProjectReference Include="../Bench.Protocol/Bench.Protocol.csproj" />
   </ItemGroup>
 </Project>

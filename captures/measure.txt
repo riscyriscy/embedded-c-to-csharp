@@ -1,15 +1,15 @@
 runtime 10.0.16, ubuntu.24.04-x64 , server GC False, latency mode Batch
-Crc16.Compute (managed, table)       69.9 ns/call
-NativeCrc.Compute (P/Invoke)        176.5 ns/call
-NativeCrc.Compute, empty input        11.3 ns/call
-Cobs.Encode                          89.8 ns/call
-Cobs.TryDecode                      103.0 ns/call
-Frame.TryParse (copies payload)     118.3 ns/call
-Telemetry.Parse                      20.1 ns/call
-Telemetry.ParseOverlay               16.6 ns/call
+Crc16.Compute (managed, table)       77.1 ns/call
+NativeCrc.Compute (P/Invoke)         81.6 ns/call
+NativeCrc.Compute, empty input         9.7 ns/call
+Cobs.Encode                          89.6 ns/call
+Cobs.TryDecode                      103.8 ns/call
+Frame.TryParse (copies payload)     107.2 ns/call
+Telemetry.Parse                      18.8 ns/call
+Telemetry.ParseOverlay               22.5 ns/call
 
-span-based decode, 1,000,000 frames: 74 ms, allocated 38 MiB, gen0 collections 0
-array-per-frame decode, 1,000,000 frames: 223 ms, allocated 389 MiB, gen0 collections 1
+span-based decode, 1,000,000 frames: 66 ms, allocated 38 MiB, gen0 collections 2
+array-per-frame decode, 1,000,000 frames: 120 ms, allocated 389 MiB, gen0 collections 23
 
-3,000,000 x 64-byte arrays: 75 ms, gen0 collections 1, total GC pause 0.54 ms
+3,000,000 x 64-byte arrays: 45 ms, gen0 collections 15, total GC pause 1.54 ms
 NoGC region granted: True, allocated 8593 KiB, collections inside: 0

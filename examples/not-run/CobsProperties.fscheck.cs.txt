@@ -1,8 +1,8 @@
 using FsCheck;
 using FsCheck.Xunit;
-using Fidus.Protocol;
+using Bench.Protocol;
 
-namespace Fidus.Protocol.Tests;
+namespace Bench.Protocol.Tests;
 
 public class CobsProperties
 {

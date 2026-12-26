@@ -8,6 +8,6 @@ reportgenerator -reports:"**/coverage.cobertura.xml" -targetdir:coverage -report
 
 # Mutation testing with Stryker.NET
 dotnet tool install --global dotnet-stryker
-cd tests/Fidus.Protocol.Tests
+cd tests/Bench.Protocol.Tests
 dotnet stryker                      # mutates the projects the test project references, reruns the tests for each mutant
-# stryker-config.json can restrict it: "mutate": ["src/Fidus.Protocol/**/*.cs", "!**/Link/**"]
+# stryker-config.json can restrict it: "mutate": ["src/Bench.Protocol/**/*.cs", "!**/Link/**"]

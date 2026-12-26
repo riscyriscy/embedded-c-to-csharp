@@ -1,7 +1,7 @@
-using Fidus.Protocol.Portable;
+using Bench.Protocol.Portable;
 using UnityEngine;
 
-namespace Fidus.Unity
+namespace Bench.Unity
 {
     /// <summary>
     /// Owns the connection. Update() runs on the main thread and drains the queue that the background

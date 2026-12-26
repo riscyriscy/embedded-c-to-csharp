@@ -6,6 +6,6 @@ cd "$(dirname "$0")/../.."
 mkdir -p captures "$BUILD_DIR/dbg"
 gcc -g -O0 -Inative -o "$BUILD_DIR/dbg/crc_dbg" native/test_vectors_c.c native/crc16.c
 gdb -batch -x tools/gdb/crc_vectors.gdb "$BUILD_DIR/dbg/crc_dbg" 2>&1 | grep -Ev '^\[Thread|libthread_db|^PASS|^(Using host)' > captures/gdb_c.txt
-dotnet build -c Release tests/Fidus.Protocol.Tests > /dev/null 2>&1
-( cd tests/Fidus.Protocol.Tests/bin/Release/net10.0 && timeout 100 gdb -batch -x ../../../../../tools/gdb/from_dotnet.gdb --args dotnet Fidus.Protocol.Tests.dll 2>&1 ) \
+dotnet build -c Release tests/Bench.Protocol.Tests > /dev/null 2>&1
+( cd tests/Bench.Protocol.Tests/bin/Release/net10.0 && timeout 100 gdb -batch -x ../../../../../tools/gdb/from_dotnet.gdb --args dotnet Bench.Protocol.Tests.dll 2>&1 ) \
   | grep -Ev '^\[New Thread|^\[Thread|libthread_db|Detaching|^warning|^PASS|^FAIL|^[0-9]+ tests' > captures/gdb_dotnet.txt

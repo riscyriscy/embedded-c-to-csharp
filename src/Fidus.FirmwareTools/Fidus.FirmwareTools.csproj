@@ -1,6 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <ItemGroup>
-    <ProjectReference Include="../Fidus.Protocol/Fidus.Protocol.csproj" />
-    <InternalsVisibleTo Include="Fidus.Protocol.Tests" />
-  </ItemGroup>
-</Project>

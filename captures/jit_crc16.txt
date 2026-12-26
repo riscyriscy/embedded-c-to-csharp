@@ -1,4 +1,4 @@
-; Assembly listing for method Fidus.Protocol.Crc16:Compute(System.ReadOnlySpan`1[byte]):ushort (FullOpts)
+; Assembly listing for method Bench.Protocol.Crc16:Compute(System.ReadOnlySpan`1[byte]):ushort (FullOpts)
 G_M000_IG03:                ;; offset=0x0023
        movzx    r12, byte  ptr [r15+r13]
        test     byte  ptr [(reloc)], 1

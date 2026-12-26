@@ -1,4 +1,4 @@
-using Fidus.Protocol;
+using Bench.Protocol;
 
 // Calls Crc16.Compute often enough for the runtime to recompile it at the optimised tier.
 // Run with: DOTNET_JitDisasm="Crc16:Compute" dotnet JitDump.dll

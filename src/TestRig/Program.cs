@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.IO.Pipes;
 using System.Text.Json;
-using Fidus.Protocol.Link;
+using Bench.Protocol.Link;
 using TestRig;
 
 // Usage: TestRig [--seconds N] [--out report.json] [--max-temp C]

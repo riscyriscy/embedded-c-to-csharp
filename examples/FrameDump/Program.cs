@@ -1,4 +1,4 @@
-using Fidus.Protocol;
+using Bench.Protocol;
 
 // One telemetry sample, taken step by step from engineering units to the bytes on the wire
 var sample = new Telemetry(TimeSpan.FromMilliseconds(1000), 25.87, 3.300, TelemetryStatus.OverTemp);

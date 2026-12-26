@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Bench.Protocol/Bench.Protocol.csproj" />
+    <InternalsVisibleTo Include="Bench.Protocol.Tests" />
+  </ItemGroup>
+</Project>

@@ -10,6 +10,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Assets/Scripts/*.cs" />
-    <Compile Include="../Fidus.Protocol.Portable/*.cs" Exclude="../Fidus.Protocol.Portable/obj/**;../Fidus.Protocol.Portable/bin/**" />
+    <Compile Include="../Bench.Protocol.Portable/*.cs" Exclude="../Bench.Protocol.Portable/obj/**;../Bench.Protocol.Portable/bin/**" />
   </ItemGroup>
 </Project>

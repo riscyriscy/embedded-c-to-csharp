@@ -1,4 +1,4 @@
-# .github/workflows/ci.yml  (written for this book, not run on a CI service)
+# .github/workflows/ci.yml
 name: ci
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y cmake ninja-build gcc socat
       - name: Configure and build the C and C# code
         run: |
-          cmake -S . -B build -G Ninja
+          cmake -S . -B build -G Ninja -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
           cmake --build build
       - name: Run the tests (CTest runs the C tests and the C# tests)
         run: ctest --test-dir build --output-on-failure
@@ -32,6 +32,24 @@ jobs:
           gcc -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -Inative \
               -o cmdparser_asan native/test_cmdparser.c native/cmdparser.c
           ./cmdparser_asan vectors/cmdparser.txt
+          gcc -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -Inative \
+              -o crc16_asan native/test_vectors_c.c native/crc16.c
+          ./crc16_asan vectors/crc16.txt
+  coverage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: C tests with coverage
+        run: |
+          cmake -S . -B cov -DCMAKE_BUILD_TYPE=Debug \
+              -DCMAKE_C_FLAGS=--coverage -DCMAKE_EXE_LINKER_FLAGS=--coverage
+          cmake --build cov --target test_cmdparser test_vectors_c
+          ctest --test-dir cov -R 'c\.(cmdparser|crc16)' --output-on-failure
+          cd cov && find . -name '*.gcda' -exec gcov -b {} +
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c-coverage
+          path: cov/*.gcov
 
   mutation:
     if: github.event_name == 'schedule'         # slow: run it nightly, not on every push
@@ -41,4 +59,4 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
-      - run: tools/mutate.sh
+      - run: bash tools/mutate.sh

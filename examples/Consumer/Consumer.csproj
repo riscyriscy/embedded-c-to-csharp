@@ -5,6 +5,6 @@
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Fidus.Protocol" Version="1.0.0" />
+    <PackageReference Include="Bench.Protocol" Version="1.0.0" />
   </ItemGroup>
 </Project>

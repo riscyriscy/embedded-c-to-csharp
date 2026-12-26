@@ -8,6 +8,6 @@
     <!-- `dotnet test` through VSTest needs the next two. `dotnet run` works without them -->
     <PackageReference Include="xunit.runner.visualstudio" Version="x.y.z" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="x.y.z" />
-    <ProjectReference Include="../../src/Fidus.Protocol/Fidus.Protocol.csproj" />
+    <ProjectReference Include="../../src/Bench.Protocol/Bench.Protocol.csproj" />
   </ItemGroup>
 </Project>

@@ -11,6 +11,6 @@ for f in vectors/*; do sed 's/$/\r/' "$f" > "$tmp/$(basename "$f")"; done
   "$BUILD_DIR/native/test_cmdparser" "$tmp/cmdparser.txt" | tail -1
   echo '$ test_vectors_c vectors-with-CRLF/crc16.txt'
   "$BUILD_DIR/native/test_vectors_c" "$tmp/crc16.txt" | tail -1
-  echo '$ FIDUS_VECTORS=vectors-with-CRLF dotnet run -c Release --project tests/Fidus.Protocol.Tests'
-  FIDUS_VECTORS="$tmp" dotnet run -c Release --project tests/Fidus.Protocol.Tests 2>&1 | grep -E '^[0-9]+ tests'
+  echo '$ BENCH_VECTORS=vectors-with-CRLF dotnet run -c Release --project tests/Bench.Protocol.Tests'
+  BENCH_VECTORS="$tmp" dotnet run -c Release --project tests/Bench.Protocol.Tests 2>&1 | grep -E '^[0-9]+ tests'
 } > captures/crlf.txt
