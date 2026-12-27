@@ -1,0 +1,4 @@
+$ test_link_state vectors/linkstate.txt
+13 cases, 0 failed
+$ dotnet run --project examples/StateMachine
+13 cases, 0 failed

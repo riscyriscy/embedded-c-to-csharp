@@ -1,0 +1,15 @@
+# name  events  state-at-the-end
+# S start, X stop, G good frame, B bad frame, T silence (no frame within the time limit)
+starts-syncing          S        syncing
+ignored-while-down      GBT      down
+bad-while-syncing       SBB      syncing
+first-good-frame        SG       up
+two-bad-tolerated       SGBB     up
+third-bad-drops         SGBBB    syncing
+good-clears-the-count   SGBBGBB  up
+start-keeps-the-count   SGBBSB   syncing
+silence-drops           SGT      syncing
+recovers                SGTG     up
+count-restarts          SGBBTGBB up
+stop-from-up            SGX      down
+stop-from-syncing       SX       down

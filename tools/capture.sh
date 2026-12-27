@@ -52,6 +52,14 @@ sed -i "s#$REPO_ROOT#~/embedded-c-to-csharp#g" "$OUT"/*.txt
 (cd "$BUILD_DIR" && size native/libcrc16.so) > "$OUT/size.txt"
 bash tools/crlf_check.sh
 
+# Chapter 23: the state machine, C and C# against one vector file
+{ echo '$ test_link_state vectors/linkstate.txt'
+  "${CC:-cc}" -std=c11 -Wall -Wextra -Wpedantic -o "$BUILD_DIR/test_link_state" \
+      examples/StateMachine/link_state.c examples/StateMachine/test_link_state.c \
+      && "$BUILD_DIR/test_link_state" vectors/linkstate.txt
+  echo '$ dotnet run --project examples/StateMachine'
+  dotnet run -c Release --project examples/StateMachine 2>&1 | grep -Ev "$FILTER"; } > "$OUT/statemachine.txt" 2>&1
+
 # Disposal: the run, and the build with the CA2000 analyzer warning left visible
 run disposal dotnet run -c Release --project examples/Disposal
 { dotnet build -c Release examples/Disposal -p:DefineConstants=SHOW_CA2000 --no-incremental 2>&1 \
