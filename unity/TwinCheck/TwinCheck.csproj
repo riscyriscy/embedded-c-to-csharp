@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tests TwinValue, the part of TwinGauge that has no Unity types, as C# 9. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Bench.Protocol.Portable/Bench.Protocol.Portable.csproj" />
+  </ItemGroup>
+</Project>

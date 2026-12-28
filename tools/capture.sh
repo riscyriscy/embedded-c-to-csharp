@@ -64,3 +64,6 @@ bash tools/crlf_check.sh
 run disposal dotnet run -c Release --project examples/Disposal
 { dotnet build -c Release examples/Disposal -p:DefineConstants=SHOW_CA2000 --no-incremental 2>&1 \
     | grep -m1 'error CA2000' | sed -E "s#\\s*\\(https[^)]*\\).*##; s#$REPO_ROOT/##" | fold -s -w 94; } > "$OUT/disposal_ca2000.txt"
+
+# Chapter 19: the filter behind TwinGauge, tested without Unity
+run twin dotnet run -c Release --project unity/TwinCheck

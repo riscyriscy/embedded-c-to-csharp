@@ -1,0 +1,11 @@
+PASS no sample yet: stale
+PASS first sample is shown at once: 20.00
+PASS 63 % of a step after one time constant: 26.32
+PASS same value after 0.5 s at 30 and 144 frames per second: 29.18 and 29.18
+PASS stale after 1 s without a sample
+PASS value held while stale: 29.89
+PASS first sample after a gap is shown at once: 25.00
+text every frame:     600 strings, 19200 bytes
+text on change only:  50 strings, 1600 bytes
+Tick and Sample only: 0 bytes
+7 checks, 0 failed

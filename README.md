@@ -15,7 +15,7 @@ vectors/       text files read by both the C and the C# tests
 examples/      small programs behind individual chapters (tour, familiar syntax, numbers, exceptions, unsafe, disposal,
                generics and delegates, injection, collections, concurrency, measure, decode bug, strings passed to C, records,
                a state machine in C and C# that share one vector file)
-unity/         C# 9 portable library, a console harness that stands in for the Unity Editor, MonoBehaviour scripts (never run in Unity) and a stub check
+unity/         C# 9 portable library, a console harness that stands in for the Unity Editor, MonoBehaviour scripts (never run in Unity), a stub check and a check of the gauge filter (TwinCheck)
 examples/not-run/   xUnit v3, NSubstitute, FsCheck, coverlet, Stryker, dependency injection container, VS Code
                     launch.json and GitHub Actions workflow, written but NOT compiled or run
 tools/         env.sh, capture.sh (runs everything, writes captures/), capture_extra.sh, mutate.sh,
