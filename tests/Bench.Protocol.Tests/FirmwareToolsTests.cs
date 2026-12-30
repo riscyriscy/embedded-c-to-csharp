@@ -57,7 +57,7 @@ public class FirmwareToolsTests
     [Fact]
     public void Modbus_crc_matches_the_check_value_and_a_widely_quoted_read_request()
     {
-        // 0x4B37 is the catalogued check value of CRC-16/MODBUS for the text 123456789, so the algorithm is the right one.
+        // 0x4B37 is the cataloged check value of CRC-16/MODBUS for the text 123456789, so the algorithm is the right one.
         Assert.Equal((ushort)0x4B37, ModbusRtu.Crc("123456789"u8));
         // 01 03 00 00 00 0A is a read request that many Modbus guides use, and its CRC is C5 CD on the wire.
         Assert.Equal((ushort)0xCDC5, ModbusRtu.Crc([0x01, 0x03, 0x00, 0x00, 0x00, 0x0A]));

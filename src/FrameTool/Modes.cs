@@ -36,16 +36,15 @@ internal static class Modes
         return 0;
     }
 
-    public static async Task<int> ServeAsync(int port)
+    public static async Task<int> ServeAsync(int port, CancellationToken ct)
     {
-        using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(5));
         var listener = new TcpListener(IPAddress.Loopback, port);
         listener.Start();
         Console.WriteLine($"serving telemetry on 127.0.0.1:{port}");
         try
         {
-            using TcpClient client = await listener.AcceptTcpClientAsync(stop.Token);
-            await new SimulatedDevice(TimeSpan.FromMilliseconds(100)).RunAsync(client.GetStream(), stop.Token);
+            using TcpClient client = await listener.AcceptTcpClientAsync(ct);
+            await new SimulatedDevice(TimeSpan.FromMilliseconds(100)).RunAsync(client.GetStream(), ct);
         }
         catch (OperationCanceledException)
         {

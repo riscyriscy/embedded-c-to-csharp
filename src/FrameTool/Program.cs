@@ -3,17 +3,17 @@ using Bench.Protocol.Link;
 using FrameTool;
 
 // Stop after a few seconds, or on Ctrl+C (cancellation is cooperative, like a stop flag + event)
-using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+using var cts = new CancellationTokenSource(args is ["--serve", ..] ? 5000 : 3000);
 Console.CancelKeyPress += (_, e) => { e.Cancel = true; cts.Cancel(); };
 
 try
 {
     switch (args)
     {
-        // TCP bridge for other clients (e.g. a Unity visualisation): serve the simulated device
+        // TCP bridge for other clients (e.g. a Unity visualization): serve the simulated device
         // to the first client that connects, on localhost only.
         case ["--serve", var portText, ..] when int.TryParse(portText, out int tcpPort):
-            return await Modes.ServeAsync(tcpPort);
+            return await Modes.ServeAsync(tcpPort, cts.Token);
 
         // Play the device end of a serial link: write simulated telemetry to a character device
         case ["--simulate", var path, ..]:

@@ -5,5 +5,5 @@ Wait: WriteAsync(3) completed immediately: False
 Wait: WriteAsync(3) completed after one read
 semaphore(2): 8 workers, peak concurrency 2
 1,000,000 increments: plain=lost 115958, Interlocked=1000000
-Task.Delay(10 s) cancelled after 102 ms
+Task.Delay(10 s) canceled after 102 ms
 PeriodicTimer 10 ms x 499: gap min 6.24 ms, median 10.26 ms, p99 16.64 ms, max 16.84 ms

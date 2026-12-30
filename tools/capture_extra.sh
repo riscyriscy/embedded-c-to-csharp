@@ -62,11 +62,11 @@ cat > "$C9/C9.csproj" <<'XML'
 </Project>
 XML
 sed -i "s#REPO#$REPO_ROOT#" "$C9/C9.csproj"
-summarise() { grep -E "error CS" | grep -v GlobalUsings | sed -E 's#.*/([A-Za-z0-9]+\.cs)\(([0-9]+),[0-9]+\): error (CS[0-9]+): (.*) \[.*#\1:\2 \3 \4#' | sed 's/ Please use language version.*//' | sort -u; }
-(cd "$C9" && dotnet build 2>&1 | summarise) > "$OUT/csharp9_errors.txt"
+summarize() { grep -E "error CS" | grep -v GlobalUsings | sed -E 's#.*/([A-Za-z0-9]+\.cs)\(([0-9]+),[0-9]+\): error (CS[0-9]+): (.*) \[.*#\1:\2 \3 \4#' | sed 's/ Please use language version.*//' | sort -u; }
+(cd "$C9" && dotnet build 2>&1 | summarize) > "$OUT/csharp9_errors.txt"
 echo "--- the same build with HexExtensions.cs removed" >> "$OUT/csharp9_errors.txt"
 sed -i "s#/\*.cs\" />#/*.cs\" Exclude=\"$REPO_ROOT/src/Bench.Protocol/HexExtensions.cs\" />#" "$C9/C9.csproj"
-(cd "$C9" && dotnet build 2>&1 | summarise) >> "$OUT/csharp9_errors.txt"
+(cd "$C9" && dotnet build 2>&1 | summarize) >> "$OUT/csharp9_errors.txt"
 rm -rf "$C9"
 sed -i "s#$REPO_ROOT#~/embedded-c-to-csharp#g" "$OUT"/*.txt
 
@@ -98,7 +98,7 @@ sed -i "s#$REPO_ROOT#~/embedded-c-to-csharp#g" "$OUT"/*.txt
 } > "$OUT/sanitizer.txt" 2>&1
 sed -i "s#$REPO_ROOT#~/embedded-c-to-csharp#g" "$OUT"/*.txt
 
-# 8. What the JIT made of Crc16.Compute (tiering off, so the first compile is the optimised one)
+# 8. What the JIT made of Crc16.Compute (tiering off, so the first compile is the optimized one)
 dotnet build -c Release examples/JitDump 2>&1 | grep -E " error "
 DOTNET_TieredCompilation=0 DOTNET_JitDisasm="Compute" dotnet examples/JitDump/bin/Release/net10.0/JitDump.dll 2>&1 \
   | awk '/Assembly listing/{print; next} /G_M000_IG03/{on=1} /G_M000_IG08/{on2=1} {if (on||on2) print} /jl .*IG03/{on=0} /int3/{on2=0}' \

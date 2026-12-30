@@ -114,7 +114,7 @@ public class RigTests
     }
 
     [Fact]
-    public async Task The_report_serialises_in_camel_case_with_the_verdict_first()
+    public async Task The_report_serializes_in_camel_case_with_the_verdict_first()
     {
         RigReport r = await RunAsync(new MemoryStream(Wire(Samples(12, 25.0))));
         string json = JsonSerializer.Serialize(r, RigJson.Default.RigReport);

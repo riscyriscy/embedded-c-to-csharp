@@ -5,7 +5,7 @@ using Bench.Protocol.Link;
 using TestRig;
 
 // Usage: TestRig [--seconds N] [--out report.json] [--max-temp C]
-// Exit code: 0 pass, 1 fail, 2 bad command line, 130 cancelled with Ctrl+C
+// Exit code: 0 pass, 1 fail, 2 bad command line, 130 canceled with Ctrl+C
 double seconds = 3.0;
 string? outPath = null;
 RigLimits limits = RigLimits.Default;
@@ -74,6 +74,6 @@ try
 }
 catch (OperationCanceledException) when (cts.IsCancellationRequested)
 {
-    Console.Error.WriteLine("cancelled");
+    Console.Error.WriteLine("canceled");
     return 130;
 }

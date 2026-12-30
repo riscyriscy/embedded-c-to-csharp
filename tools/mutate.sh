@@ -22,7 +22,7 @@ MUTANTS=(
 )
 
 killed=0; survived=0
-printf '%-34s %-48s %s\n' file mutation result
+printf '%-20s %-44s %s\n' file mutation result
 for m in "${MUTANTS[@]}"; do
     IFS='|' read -r file from to what <<<"$m"
     rm -rf "$WORK/r"; mkdir "$WORK/r"
@@ -50,7 +50,7 @@ PY
     else
         result="SURVIVED"; survived=$((survived+1))
     fi
-    printf '%-34s %-48s %s\n' "$(basename "$file")" "$what" "$result"
+    printf '%-20s %-44s %s\n' "$(basename "$file")" "$what" "$result"
 done
 echo "killed $killed, survived $survived"
 rm -rf "$WORK"

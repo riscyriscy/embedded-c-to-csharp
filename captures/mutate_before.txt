@@ -1,9 +1,11 @@
-file                               mutation                                         result
-Cobs.cs                            boundary: block ends exactly at end of input     killed (10 tests failed)
-Cobs.cs                            destination bounds check off by one              killed (2 tests failed)
-Frame.cs                           length must match exactly                        SURVIVED
-Telemetry.cs                       temperature scale                                killed (6 tests failed)
-SimulatedDevice.cs                 which frame is corrupted                         killed (1 tests failed)
-cmdparser.c                        number parser upper bound                        SURVIVED
-cmdparser.c                        rate lower bound                                 SURVIVED
+file                 mutation                                     result
+Crc16.cs             CRC polynomial off by one bit                killed (6 tests failed)
+Crc16.cs             CRC initial value                            killed (6 tests failed)
+Cobs.cs              boundary: block ends exactly at end of input killed (10 tests failed)
+Cobs.cs              destination bounds check off by one          killed (2 tests failed)
+Frame.cs             length must match exactly                    SURVIVED
+Telemetry.cs         temperature scale                            killed (6 tests failed)
+SimulatedDevice.cs   which frame is corrupted                     killed (1 tests failed)
+cmdparser.c          number parser upper bound                    SURVIVED
+cmdparser.c          rate lower bound                             SURVIVED
 killed 6, survived 3

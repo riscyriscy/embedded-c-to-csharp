@@ -94,7 +94,7 @@ static class CancelDemo
         }
         catch (OperationCanceledException)
         {
-            Console.WriteLine($"Task.Delay(10 s) cancelled after {sw.ElapsedMilliseconds} ms");
+            Console.WriteLine($"Task.Delay(10 s) canceled after {sw.ElapsedMilliseconds} ms");
         }
     }
 }

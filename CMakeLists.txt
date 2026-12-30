@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.20)
 project(embedded_c_to_csharp C CXX)
 enable_testing()
 
-# Optimise the C code unless told otherwise, so that its timings compare fairly with C#
+# Optimize the C code unless told otherwise, so that its timings compare fairly with C#
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE RelWithDebInfo CACHE STRING "Build type" FORCE)
 endif()

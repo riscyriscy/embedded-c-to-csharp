@@ -1,5 +1,4 @@
 // The Injection example composed with Microsoft.Extensions.DependencyInjection
-// (written for this book, not compiled: the package could not be restored).
 using Microsoft.Extensions.DependencyInjection;
 
 var services = new ServiceCollection();

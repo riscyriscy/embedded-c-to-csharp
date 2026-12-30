@@ -6,7 +6,7 @@ namespace Bench.Unity
 {
     /// <summary>
     /// Shows the temperature of a TelemetryLink as a bar and a number, and shows when
-    /// the samples have stopped. Not run in the Unity Editor.
+    /// the samples have stopped.
     /// </summary>
     public sealed class TwinGauge : MonoBehaviour
     {

@@ -9,7 +9,7 @@ public sealed record SizeReport(long Text, long Data, long Bss, string File)
     /// <summary>Code, constants and the initial values of data occupy flash.</summary>
     public long Flash => Text + Data;
 
-    /// <summary>Initialised and zero-initialised data occupy RAM at run time.</summary>
+    /// <summary>Initialized and zero-initialized data occupy RAM at run time.</summary>
     public long Ram => Data + Bss;
 
     /// <summary>Reads the line under the header: text, data, bss, dec, hex, name.</summary>

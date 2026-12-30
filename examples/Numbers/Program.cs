@@ -7,7 +7,7 @@ foreach (double v in new[] { 0.5, 1.5, 2.5, 12.5, -2.5 })
     Console.WriteLine($"{v,5}   {Math.Round(v),10}  {Math.Round(v, MidpointRounding.ToEven),6}  {Math.Round(v, MidpointRounding.AwayFromZero),12}");
 }
 
-// ---- Float to integer conversion: C# truncates, and out-of-range is not undefined behaviour ----
+// ---- Float to integer conversion: C# truncates, and out-of-range is not undefined behavior ----
 Console.WriteLine($"(int)3.99 = {(int)3.99}, (int)-3.99 = {(int)-3.99}");
 double huge = 1e20, notANumber = double.NaN;      // variables: a constant out of range is a compile error
 Console.WriteLine($"(int)1e20 = {(int)huge}, (int)NaN = {(int)notANumber}");

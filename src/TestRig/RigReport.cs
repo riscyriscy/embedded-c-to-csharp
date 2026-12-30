@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace TestRig;
 
-/// <summary>What one run writes to disk. Plain data, so it serialises without reflection.</summary>
+/// <summary>What one run writes to disk. Plain data, so it serializes without reflection.</summary>
 internal sealed record RigReport(
     string Verdict,
     string StartedUtc,
@@ -19,7 +19,7 @@ internal sealed record RigReport(
     IReadOnlyList<string> Failures,
     IReadOnlyDictionary<string, string> Tools);
 
-/// <summary>Source-generated serialisation: the JSON code is written at build time, so the report works under
+/// <summary>Source-generated serialization: the JSON code is written at build time, so the report works under
 /// Native AOT and costs nothing at start-up.</summary>
 [JsonSourceGenerationOptions(WriteIndented = true, PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase)]
 [JsonSerializable(typeof(RigReport))]

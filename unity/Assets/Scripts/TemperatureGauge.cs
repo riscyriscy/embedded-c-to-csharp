@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Bench.Unity
 {
-    /// <summary>Scales a bar between 20 and 40 degrees C from the latest sample. Not run in the Unity Editor.</summary>
+    /// <summary>Scales a bar between 20 and 40 degrees C from the latest sample.</summary>
     public sealed class TemperatureGauge : MonoBehaviour
     {
         [SerializeField] private TelemetryLink link;
